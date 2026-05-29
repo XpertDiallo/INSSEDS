@@ -1,0 +1,2494 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INSSEDS Data University | Statistique, Économétrie et Data Science</title>
+  <meta name="description" content="Institut Supérieur de Statistique, d'Économétrie et de Data Science à Abidjan. Programmes, syllabus, admissions, spécialisations et tarifs.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #05070e;
+      --ink-2: #090d19;
+      --navy: #040467;
+      --blue: #0b16a0;
+      --blue-soft: #2835c5;
+      --yellow: #ffeb22;
+      --gold: #f6c322;
+      --cyan: #33d0ff;
+      --red: #bb0e18;
+      --paper: #f5f2e8;
+      --mist: #cbd8ff;
+      --muted: #9fa9c7;
+      --line: rgba(255, 255, 255, .15);
+      --panel: rgba(255, 255, 255, .075);
+      --panel-strong: rgba(255, 255, 255, .12);
+      --shadow: 0 24px 80px rgba(0, 0, 0, .35);
+      --radius: 8px;
+      --max: 1180px;
+      --header: 78px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 78% 12%, rgba(255, 235, 34, .16), transparent 28rem),
+        linear-gradient(180deg, #05070e 0%, #080a12 45%, #11110b 100%);
+      color: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      letter-spacing: 0;
+      min-width: 320px;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -60px;
+      z-index: 200;
+      background: var(--yellow);
+      color: #070707;
+      padding: .75rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 800;
+      transition: top .2s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: var(--header);
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 7, 14, .82);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .nav-wrap {
+      width: min(100% - 32px, var(--max));
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      object-fit: contain;
+      padding: .1rem;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(255, 235, 34, .24);
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: .05rem;
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      font-size: .85rem;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .brand-copy span {
+      color: var(--mist);
+      font-size: .72rem;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: .1rem;
+      color: rgba(255, 255, 255, .88);
+      font-weight: 750;
+      font-size: .91rem;
+    }
+
+    .main-nav a {
+      border-radius: 999px;
+      padding: .6rem .78rem;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      outline: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .icon-button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      color: #fff;
+      background: rgba(255, 255, 255, .08);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .icon-button:hover,
+    .icon-button:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .16);
+      border-color: rgba(255, 255, 255, .36);
+      outline: none;
+    }
+
+    .hamburger {
+      display: none;
+      grid-template-rows: repeat(3, 2px);
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+
+    .cta-small {
+      border: 0;
+      background: var(--yellow);
+      color: #070707;
+      min-height: 44px;
+      border-radius: 999px;
+      padding: .72rem 1.05rem;
+      font-weight: 900;
+      box-shadow: 0 12px 32px rgba(255, 235, 34, .18);
+      white-space: nowrap;
+    }
+
+    .hero {
+      min-height: 84vh;
+      display: grid;
+      align-items: end;
+      position: relative;
+      isolation: isolate;
+      padding: calc(var(--header) + 7rem) 0 5.8rem;
+      background-image:
+        linear-gradient(90deg, rgba(5, 7, 14, .94) 0%, rgba(5, 7, 14, .72) 42%, rgba(5, 7, 14, .1) 100%),
+        linear-gradient(0deg, rgba(5, 7, 14, .98) 0%, rgba(5, 7, 14, .05) 38%),
+        url("pub.jpeg");
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--yellow), var(--cyan), var(--red));
+      z-index: -1;
+    }
+
+    .hero-inner {
+      width: min(100% - 32px, var(--max));
+      margin-inline: auto;
+      display: grid;
+      gap: 2.4rem;
+      grid-template-columns: minmax(0, 780px) minmax(260px, 360px);
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      gap: .5rem;
+      align-items: center;
+      color: #070707;
+      background: var(--yellow);
+      border-radius: 999px;
+      padding: .35rem .72rem;
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 1.3rem 0 .8rem;
+      max-width: 760px;
+      font-size: clamp(3.4rem, 8vw, 7.6rem);
+      line-height: .86;
+      letter-spacing: 0;
+    }
+
+    .hero h1 .hero-title-line {
+      display: block;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .hero h1 .accent {
+      color: var(--yellow);
+    }
+
+    .hero-lede {
+      max-width: 720px;
+      color: rgba(255, 255, 255, .88);
+      font-size: clamp(1.07rem, 2vw, 1.35rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 1.6rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      padding: .78rem 1.1rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, .08);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .15);
+      border-color: rgba(255, 255, 255, .34);
+      outline: none;
+    }
+
+    .button.primary {
+      background: var(--yellow);
+      color: #070707;
+      border-color: transparent;
+    }
+
+    .hero-panel {
+      align-self: stretch;
+      display: grid;
+      align-content: end;
+      gap: .75rem;
+    }
+
+    .hero-fact {
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(5, 7, 14, .7);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-fact b {
+      display: block;
+      color: var(--yellow);
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .hero-fact span {
+      color: rgba(255, 255, 255, .78);
+      font-size: .9rem;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .band {
+      padding: clamp(3.8rem, 8vw, 6.5rem) 0;
+      position: relative;
+    }
+
+    .band.tight {
+      padding: 2.6rem 0;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin-inline: auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 390px);
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      color: var(--yellow);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: .82rem;
+      margin-bottom: .55rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2.05rem, 4.8vw, 4.9rem);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.2vw, 2rem);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .muted {
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .top-stories {
+      background: #080a12;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .story-meta {
+      border-right: 1px solid var(--line);
+      padding-right: 1.2rem;
+      display: grid;
+      align-content: center;
+      gap: .65rem;
+    }
+
+    .story-meta strong {
+      font-size: 1.05rem;
+    }
+
+    .weather-pill {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      color: #07101d;
+      background: #fff;
+      font-weight: 900;
+    }
+
+    .story-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .story {
+      min-height: 132px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .035));
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: grid;
+      align-content: space-between;
+      gap: .8rem;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .story:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 235, 34, .55);
+    }
+
+    .story small {
+      color: var(--yellow);
+      font-weight: 900;
+    }
+
+    .course-finder {
+      background: var(--paper);
+      color: #070707;
+    }
+
+    .course-finder .section-kicker {
+      color: var(--blue);
+    }
+
+    .course-finder .muted {
+      color: rgba(7, 7, 7, .67);
+    }
+
+    .finder-controls {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .8rem;
+    }
+
+    .search-box {
+      min-height: 60px;
+      width: 100%;
+      border: 2px solid rgba(4, 4, 103, .12);
+      background: #fff;
+      color: #070707;
+      border-radius: var(--radius);
+      padding: 0 1rem;
+      outline: none;
+      box-shadow: 0 16px 46px rgba(4, 4, 103, .08);
+    }
+
+    .search-box:focus {
+      border-color: var(--blue);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+    }
+
+    .chip {
+      border: 1px solid rgba(4, 4, 103, .18);
+      background: #fff;
+      color: #0b0b20;
+      border-radius: 999px;
+      padding: .6rem .85rem;
+      font-weight: 850;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .chip[aria-pressed="true"],
+    .chip:hover,
+    .chip:focus-visible {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      outline: none;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+      align-items: start;
+    }
+
+    .program-card {
+      min-height: 100%;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+      background: #fff;
+      color: #070707;
+      border: 1px solid rgba(4, 4, 103, .12);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 20px 48px rgba(4, 4, 103, .1);
+    }
+
+    .program-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: .7rem;
+    }
+
+    .program-level {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      border-radius: 999px;
+      padding: .22rem .58rem;
+      background: var(--yellow);
+      color: #070707;
+      font-size: .78rem;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .price {
+      color: var(--blue);
+      font-weight: 950;
+      font-size: 1.03rem;
+    }
+
+    .program-card p {
+      color: rgba(7, 7, 7, .72);
+      font-size: .94rem;
+    }
+
+    .program-meta {
+      display: grid;
+      gap: .45rem;
+      color: rgba(7, 7, 7, .72);
+      font-size: .88rem;
+    }
+
+    .program-meta b {
+      color: #070707;
+    }
+
+    .program-card details {
+      border-top: 1px solid rgba(4, 4, 103, .12);
+      padding-top: .8rem;
+    }
+
+    .program-card summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .7rem;
+      font-weight: 950;
+      cursor: pointer;
+    }
+
+    .program-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .program-card summary::after {
+      content: "+";
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(4, 4, 103, .08);
+      color: var(--blue);
+      flex: 0 0 28px;
+    }
+
+    .program-card details[open] summary::after {
+      content: "-";
+    }
+
+    .syllabus {
+      display: grid;
+      gap: .75rem;
+      padding-top: .85rem;
+    }
+
+    .syllabus-block {
+      border-left: 4px solid var(--blue);
+      background: rgba(4, 4, 103, .04);
+      padding: .7rem .8rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .syllabus-block strong {
+      display: block;
+      margin-bottom: .35rem;
+      color: #070707;
+    }
+
+    .syllabus-block ul {
+      margin: 0;
+      padding-left: 1rem;
+      color: rgba(7, 7, 7, .74);
+      font-size: .9rem;
+    }
+
+    .card-link {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      border-radius: 999px;
+      color: #fff;
+      background: #070707;
+      padding: .55rem .8rem;
+      font-weight: 900;
+      font-size: .88rem;
+    }
+
+    .editorial {
+      background: #05070e;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .editorial-panel {
+      min-height: 360px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.2rem, 3vw, 2rem);
+      display: grid;
+      align-content: end;
+      gap: 1rem;
+      background:
+        linear-gradient(145deg, rgba(255, 235, 34, .12), rgba(51, 208, 255, .04)),
+        rgba(255, 255, 255, .055);
+    }
+
+    .editorial-panel.dark-blue {
+      background:
+        linear-gradient(145deg, rgba(11, 22, 160, .78), rgba(187, 14, 24, .18)),
+        rgba(255, 255, 255, .055);
+    }
+
+    .editorial-panel ul,
+    .list-clean {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: .55rem;
+    }
+
+    .list-clean li,
+    .editorial-panel li {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: .6rem;
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .list-clean li::before,
+    .editorial-panel li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--yellow);
+      margin-top: .55rem;
+    }
+
+    .stats-band {
+      background: linear-gradient(180deg, #11110b, #070710);
+      border-block: 1px solid var(--line);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .stat {
+      min-height: 190px;
+      padding: 1.3rem;
+      background: #080a12;
+      display: grid;
+      align-content: space-between;
+      gap: 1rem;
+    }
+
+    .stat b {
+      color: var(--yellow);
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: .9;
+    }
+
+    .stat span {
+      color: rgba(255, 255, 255, .78);
+      font-weight: 750;
+    }
+
+    .split-band {
+      background:
+        linear-gradient(135deg, rgba(51, 208, 255, .12), transparent 38%),
+        #080a12;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: .9rem;
+    }
+
+    .feature-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .feature-item strong {
+      display: block;
+      margin-bottom: .25rem;
+      color: var(--yellow);
+    }
+
+    .institution-stack {
+      display: grid;
+      gap: 2.4rem;
+    }
+
+    .content-card {
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .065);
+      padding: clamp(1rem, 2.5vw, 1.4rem);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .light-section .content-card {
+      background: #fff;
+      border-color: rgba(8, 10, 18, .12);
+      box-shadow: 0 18px 44px rgba(8, 10, 18, .07);
+    }
+
+    .content-card h3 {
+      font-size: clamp(1.3rem, 2.4vw, 2.3rem);
+    }
+
+    .content-card ul,
+    .content-card ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: rgba(255, 255, 255, .78);
+    }
+
+    .light-section .content-card ul,
+    .light-section .content-card ol {
+      color: rgba(8, 10, 18, .72);
+    }
+
+    .content-card li + li {
+      margin-top: .45rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .visual-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .07);
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .visual-card img {
+      width: 100%;
+      border-radius: var(--radius);
+      background: #fff;
+      object-fit: contain;
+      max-height: 280px;
+    }
+
+    .biis-logo {
+      padding: 1.2rem;
+    }
+
+    .profile-card {
+      border: 1px solid rgba(8, 10, 18, .1);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(8, 10, 18, .07);
+    }
+
+    .profile-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #e7e7e7;
+    }
+
+    .profile-card-body {
+      padding: 1rem;
+      display: grid;
+      gap: .75rem;
+    }
+
+    .profile-card-body h3 {
+      color: #080a12;
+      font-size: 1.45rem;
+    }
+
+    .profile-rule {
+      width: 64px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--yellow);
+    }
+
+    .specializations {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .specialty {
+      min-height: 112px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .07);
+      padding: 1rem;
+      display: grid;
+      gap: .5rem;
+    }
+
+    .specialty small {
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .light-section {
+      background: #fff;
+      color: #080a12;
+    }
+
+    .light-section .muted {
+      color: rgba(8, 10, 18, .68);
+    }
+
+    .people-grid,
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .person,
+    .testimonial {
+      border: 1px solid rgba(8, 10, 18, .12);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background: #fff;
+      display: grid;
+      gap: .7rem;
+      box-shadow: 0 18px 44px rgba(8, 10, 18, .07);
+    }
+
+    .person small,
+    .testimonial small {
+      color: var(--blue);
+      font-weight: 950;
+    }
+
+    .person img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: calc(var(--radius) - 2px);
+      background: #d9d9d9;
+    }
+
+    .person .person-body {
+      display: grid;
+      gap: .55rem;
+    }
+
+    .person ul {
+      margin: 0;
+      padding-left: 1.05rem;
+      color: rgba(8, 10, 18, .72);
+      font-size: .92rem;
+    }
+
+    .person li + li {
+      margin-top: .25rem;
+    }
+
+    .testimonial {
+      background: #f7f7fb;
+    }
+
+    .quote {
+      color: rgba(8, 10, 18, .72);
+      font-size: .94rem;
+    }
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .certificate {
+      border: 1px solid rgba(8, 10, 18, .1);
+      border-radius: var(--radius);
+      padding: .9rem 1rem;
+      background: #f7f7fb;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-height: 72px;
+    }
+
+    .certificate span {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #070707;
+      font-weight: 950;
+      font-size: .85rem;
+    }
+
+    .modular-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .modular-card {
+      border: 1px solid rgba(8, 10, 18, .12);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background: #f7f7fb;
+      display: grid;
+      gap: .8rem;
+      box-shadow: 0 18px 44px rgba(8, 10, 18, .07);
+    }
+
+    .modular-card h3 {
+      font-size: 1.35rem;
+      color: #080a12;
+    }
+
+    .modular-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: rgba(8, 10, 18, .72);
+    }
+
+    .modular-card li + li {
+      margin-top: .35rem;
+    }
+
+    .admission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .admission-card {
+      border: 1px solid rgba(8, 10, 18, .12);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background: #fff;
+    }
+
+    .admission-card ul {
+      margin: .7rem 0 0;
+      padding-left: 1.1rem;
+      color: rgba(8, 10, 18, .72);
+    }
+
+    .contact-band {
+      background:
+        linear-gradient(135deg, rgba(255, 235, 34, .16), transparent 34%),
+        linear-gradient(315deg, rgba(187, 14, 24, .22), transparent 32%),
+        #05070e;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 1rem;
+    }
+
+    .contact-card,
+    .contact-form {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-line {
+      display: grid;
+      gap: .25rem;
+    }
+
+    .contact-line small {
+      color: var(--yellow);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: .8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+    }
+
+    .field {
+      display: grid;
+      gap: .35rem;
+    }
+
+    .field label {
+      font-size: .86rem;
+      color: rgba(255, 255, 255, .78);
+      font-weight: 800;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .09);
+      color: #fff;
+      outline: none;
+      padding: .78rem .85rem;
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--yellow);
+    }
+
+    .site-footer {
+      background: #03040a;
+      border-top: 1px solid var(--line);
+      padding: 3rem 0 1.2rem;
+      color: rgba(255, 255, 255, .78);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .footer-logo {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      padding: .1rem;
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: .9rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1rem;
+      margin-bottom: .8rem;
+      color: #fff;
+    }
+
+    .footer-col ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: .45rem;
+      font-size: .92rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: .88rem;
+    }
+
+    .mobile-panel {
+      display: none;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      padding: 2rem;
+      border-radius: var(--radius);
+      background: #fff;
+      color: #070707;
+      border: 1px solid rgba(4, 4, 103, .14);
+      text-align: center;
+      font-weight: 850;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .nav-wrap {
+        gap: .7rem;
+      }
+
+      .brand-copy {
+        display: none;
+      }
+
+      .main-nav {
+        gap: 0;
+        font-size: .84rem;
+      }
+
+      .main-nav a {
+        padding: .55rem .55rem;
+      }
+
+      .cta-small {
+        padding-inline: .9rem;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: grid;
+      }
+
+      .mobile-panel {
+        position: fixed;
+        inset: var(--header) 0 0;
+        z-index: 99;
+        display: grid;
+        align-content: start;
+        gap: .35rem;
+        padding: 1rem 16px 2rem;
+        background: rgba(5, 7, 14, .98);
+        transform: translateX(100%);
+        transition: transform .25s ease;
+      }
+
+      .mobile-panel.open {
+        transform: translateX(0);
+      }
+
+      .mobile-panel a {
+        border-bottom: 1px solid var(--line);
+        padding: 1rem 0;
+        font-weight: 850;
+      }
+    }
+
+    @media (max-width: 940px) {
+      .hero-inner,
+      .section-head,
+      .story-shell,
+      .split,
+      .contact-grid,
+      .editorial-grid,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-meta {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 1rem;
+      }
+
+      .story-list,
+      .stat-grid,
+      .people-grid,
+      .testimonial-grid,
+      .specializations,
+      .certificate-grid,
+      .modular-grid,
+      .admission-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        min-height: 78vh;
+        padding-top: calc(var(--header) + 4.4rem);
+        background-position: 58% center;
+      }
+
+      .hero-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --header: 70px;
+      }
+
+      .brand-mark {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+      }
+
+      .cta-small {
+        display: none;
+      }
+
+      .hero {
+        min-height: 76vh;
+        padding: calc(var(--header) + 2.8rem) 0 2.4rem;
+        background-position: 48% center;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 17vw, 4.75rem);
+      }
+
+      .hero h1 .hero-title-line {
+        font-size: clamp(2.45rem, 14vw, 3.9rem);
+      }
+
+      .hero-panel,
+      .story-list,
+      .program-grid,
+      .stat-grid,
+      .people-grid,
+      .testimonial-grid,
+      .specializations,
+      .certificate-grid,
+      .modular-grid,
+      .admission-grid,
+      .footer-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        display: none;
+      }
+
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+
+      .search-row .button {
+        width: 100%;
+      }
+
+      .stat {
+        min-height: 138px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="topbar" aria-label="Navigation principale">
+    <div class="nav-wrap">
+      <a class="brand" href="#accueil" aria-label="INSSEDS Data University">
+        <img class="brand-mark" src="logo%20INSSEDS.jpg" alt="Logo officiel INSSEDS">
+        <span class="brand-copy">
+          <strong>INSSEDS Data University</strong>
+          <span>Statistique, économétrie et data science</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Sections du site">
+        <a href="#formations">Étudier</a>
+        <a href="#mission">Vie à INSSEDS</a>
+        <a href="#biis">Recherche & BIIS</a>
+        <a href="#admission">Admission</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cta-small" href="#admission">Candidater</a>
+        <button class="icon-button hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-menu-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-panel" aria-label="Menu mobile" data-mobile-panel>
+      <a href="#formations">Étudier</a>
+      <a href="#mission">Vie à INSSEDS</a>
+      <a href="#biis">Recherche & BIIS</a>
+      <a href="#admission">Admission</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-label="Accueil INSSEDS">
+      <div class="hero-inner">
+        <div data-reveal>
+          <span class="eyebrow">Inscriptions ouvertes</span>
+          <h1>INSSEDS <span class="hero-title-line"><span class="accent">Data</span> University</span></h1>
+          <p class="hero-lede">Institut Supérieur de Statistique, d'Économétrie et de Data Science. Des formations aux métiers de l'ingénierie statistique, de la data science, du machine learning, de la business intelligence et de l'intelligence artificielle.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#formations">Trouver une formation</a>
+            <a class="button" href="#contact">Nous contacter</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Informations rapides" data-reveal>
+          <div class="hero-fact">
+            <b>80%</b>
+            <span>Formation pratique annoncée dans les programmes</span>
+          </div>
+          <div class="hero-fact">
+            <b>5</b>
+            <span>Parcours diplômants du BAC+2 au BAC+6</span>
+          </div>
+          <div class="hero-fact">
+            <b>+175</b>
+            <span>Étudiants et auditeurs formés</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band tight top-stories" aria-labelledby="alaune">
+      <div class="container story-shell">
+        <div class="story-meta" data-reveal>
+          <span class="section-kicker" id="alaune">À la une</span>
+          <strong id="today">INSSEDS, Abidjan</strong>
+          <span class="weather-pill">Data University</span>
+        </div>
+        <div class="story-list" data-reveal>
+          <a class="story" href="#formations">
+            <small>1</small>
+            <strong>Programmes complets</strong>
+            <span class="muted">Syllabus, niveaux, durées et tarifs des programmes.</span>
+          </a>
+          <a class="story" href="#admission">
+            <small>2</small>
+            <strong>Accès souple</strong>
+            <span class="muted">Tests, analyse de dossiers et orientation selon les prérequis.</span>
+          </a>
+          <a class="story" href="#biis">
+            <small>3</small>
+            <strong>BIIS Consulting</strong>
+            <span class="muted">Bureau d'études en statistique, data science et évaluation.</span>
+          </a>
+          <a class="story" href="#specialisations">
+            <small>4</small>
+            <strong>Spécialisations</strong>
+            <span class="muted">Risques bancaires, actuariat, marketing, impact, fraude et plus.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band editorial" id="mission" aria-labelledby="mission-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Pourquoi nous le faisons</p>
+            <h2 id="mission-title">Former des statisticiens et data scientists opérationnels</h2>
+          </div>
+          <p class="muted">L'INSSEDS Data University vise à devenir un institut de formation supérieure de référence en statistique, économétrie et data science sur le continent, accessible à toutes les couches sociales et connecté à des institutions prestigieuses.</p>
+        </div>
+        <div class="editorial-grid">
+          <article class="editorial-panel dark-blue" data-reveal>
+            <p class="section-kicker">Notre mission</p>
+            <h3>Des compétences décisives pour des données de plus en plus massives</h3>
+            <p class="muted">Former des statisticiens et data scientists rompus aux techniques de l'analyse et du traitement informatique des données pour des buts décisionnels. L'INSSEDS se présente comme la première grande école privée en Côte d'Ivoire dédiée à ces métiers.</p>
+          </article>
+          <article class="editorial-panel" data-reveal>
+            <p class="section-kicker">Notre projet pédagogique</p>
+            <h3>Un modèle inspiré des grandes institutions statistiques francophones</h3>
+            <ul>
+              <li>Référence aux approches de l'ENSAE et de l'ENSAI en France.</li>
+              <li>Proximité académique avec l'ENSEA de Côte d'Ivoire, l'ISSEA du Cameroun et l'ENSAE du Sénégal.</li>
+              <li>Enseignements approfondis en statistique, économétrie, informatique et data science.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band light-section" id="admission" aria-labelledby="admission-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Entrer à INSSEDS</p>
+            <h2 id="admission-title">Admissions par niveau</h2>
+          </div>
+          <p class="muted">L'outil statistique étant transversal, l'INSSEDS annonce des conditions d'accès souples. Les formations modulaires, qualifiantes et certificats passent par test de niveau, QCM ou analyse de dossier.</p>
+        </div>
+        <div class="admission-grid" data-reveal>
+          <article class="admission-card">
+            <h3>Licence 1 à 3</h3>
+            <ul>
+              <li>BAC C, D, E, F1, F2, F3, F4 ou équivalent pour l'entrée en Licence 1.</li>
+              <li>Crédits S1-S2 validés en STEID, sciences économiques, gestion ou mathématiques pour Licence 2.</li>
+              <li>BTS, DUT informatique ou spécialité scientifique, AD de l'ENSEA ou classes préparatoires pour Licence 3.</li>
+            </ul>
+          </article>
+          <article class="admission-card">
+            <h3>Master 1</h3>
+            <ul>
+              <li>Licence pro STEDM, mathématiques-informatique, sciences économiques ou sciences de gestion.</li>
+              <li>Licence pro IDA ou spécialité avec fortes aptitudes quantitatives.</li>
+              <li>Diplôme d'ingénieur des techniques en informatique ou spécialité quantitative.</li>
+            </ul>
+          </article>
+          <article class="admission-card">
+            <h3>Master 2 et certificats</h3>
+            <ul>
+              <li>Crédits S1-S2 du Master STEDS validés.</li>
+              <li>Diplôme d'ingénieur des techniques de l'ENSEA.</li>
+              <li>Pour les certificats : QCM ou analyse de dossier, puis mise à niveau si nécessaire.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band course-finder" id="formations" aria-labelledby="formations-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Choisir une direction</p>
+            <h2 id="formations-title">Trouver une formation INSSEDS</h2>
+          </div>
+          <p class="muted">Recherchez par diplôme, niveau, logiciel, unité d'enseignement ou spécialisation. Chaque carte affiche le tarif et le syllabus lisible par semestre ou bloc pédagogique.</p>
+        </div>
+
+        <div class="finder-controls" data-reveal>
+          <div class="search-row">
+            <input class="search-box" id="programSearch" type="search" placeholder="Rechercher : Python, BAC+5, économétrie, Power BI..." aria-label="Rechercher une formation">
+            <a class="button primary" href="#contact">Demander une admission</a>
+          </div>
+          <div class="filter-row" aria-label="Filtres de niveau">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous</button>
+            <button class="chip" type="button" data-filter="BAC+2" aria-pressed="false">BAC+2</button>
+            <button class="chip" type="button" data-filter="BAC+3" aria-pressed="false">BAC+3</button>
+            <button class="chip" type="button" data-filter="BAC+4" aria-pressed="false">BAC+4</button>
+            <button class="chip" type="button" data-filter="BAC+5" aria-pressed="false">BAC+5</button>
+            <button class="chip" type="button" data-filter="BAC+6" aria-pressed="false">BAC+6</button>
+          </div>
+        </div>
+
+        <div class="program-grid" id="programGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band tight stats-band" aria-label="Indicateurs INSSEDS">
+      <div class="container stat-grid" data-reveal>
+        <div class="stat">
+          <b>+102</b>
+          <span>Diplômes réussis</span>
+        </div>
+        <div class="stat">
+          <b>5</b>
+          <span>Promotions</span>
+        </div>
+        <div class="stat">
+          <b>+175</b>
+          <span>Étudiants</span>
+        </div>
+        <div class="stat">
+          <b>BIIS</b>
+          <span>Bureau d'études intégré</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band split-band" id="specialisations" aria-labelledby="specialisations-title">
+      <div class="container split">
+        <div data-reveal>
+          <p class="section-kicker">Aller plus loin</p>
+          <h2 id="specialisations-title">Spécialisations et certificats</h2>
+          <p class="muted" style="margin-top: 1rem;">Les programmes incluent un semestre de spécialisation au choix facturé 500.000 F CFA, complété par un catalogue de certificats et de formations modulaires.</p>
+        </div>
+        <div class="specializations" id="specialtyGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="band light-section" aria-labelledby="certificats-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Catalogue certifiant</p>
+            <h2 id="certificats-title">Certifications disponibles</h2>
+          </div>
+          <p class="muted">Catalogue des formations certifiantes et modulaires proposées par l'INSSEDS. Les tarifs non affichés sont à confirmer auprès de l'administration.</p>
+        </div>
+        <div class="certificate-grid" id="certificateGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="band light-section" id="formations-modulaires" aria-labelledby="modulaires-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Formations modulaires</p>
+            <h2 id="modulaires-title">Les Formations Modulaires</h2>
+          </div>
+          <p class="muted">Initiation : 100.000 F CFA. Perfectionnement : 300.000 F CFA. Spécialisation : 500.000 F CFA. Experts : 700.000 F CFA.</p>
+        </div>
+        <div class="content-card" data-reveal style="margin-bottom: .8rem;">
+          <h3>Logiciels et intégration</h3>
+          <p class="muted">Python, R, Power BI, Spark, Microsoft, Anaconda, SQL, QlikView, Tableau et D3.js selon les parcours.</p>
+        </div>
+        <div class="modular-grid" data-reveal>
+          <article class="modular-card">
+            <h3>Les Formations Modulaires</h3>
+            <ul>
+              <li>Logiciels d'analyse de données (R, Python).</li>
+              <li>Informatique : algorithmique et programmation.</li>
+              <li>Statistique descriptive univariée et descriptive bivariée.</li>
+              <li>Analyse de données : analyse factorielle multiple, K-means clustering.</li>
+              <li>Économétrie.</li>
+              <li>Optimisation et validation de modèles prédictifs.</li>
+            </ul>
+          </article>
+          <article class="modular-card">
+            <h3>Les Formations Modulaires</h3>
+            <ul>
+              <li>Séries temporelles.</li>
+              <li>Machine learning : clustering.</li>
+              <li>Machine learning : règles d'association.</li>
+              <li>Machine learning : régression.</li>
+              <li>Deep learning.</li>
+              <li>Scoring.</li>
+            </ul>
+          </article>
+          <article class="modular-card">
+            <h3>Les Formations Modulaires</h3>
+            <ul>
+              <li>Marketing quantitatif.</li>
+              <li>Biostatistique-épidémiologie.</li>
+              <li>Gestion de projets.</li>
+              <li>Finance quantitative.</li>
+              <li>Machine learning et applications.</li>
+              <li>Technologie BI.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band split-band" id="biis" aria-labelledby="biis-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Recherche, conseil, terrain</p>
+            <h2 id="biis-title">BIIS Consulting</h2>
+          </div>
+          <p class="muted">Le Cabinet BIIS Consulting, Bureau Ivoirien d'Ingénierie Statistique, est le bureau d'études spécialisé de l'INSSEDS. Il intervient en statistique, économétrie, data science, planification et développement de projets.</p>
+        </div>
+        <div class="content-grid">
+          <article class="visual-card" data-reveal>
+            <img class="biis-logo" src="assets/insseds/biis.png" alt="BIIS Consulting - Bureau Ivoirien d'Ingénierie Statistique">
+            <p class="muted">BIIS Consulting opère dans les champs de l'analyse statistique, de l'informatique décisionnelle, des sondages, des études de projets, de l'évaluation d'impact et de la gestion des risques.</p>
+          </article>
+          <article class="visual-card" data-reveal>
+            <img src="assets/insseds/biis-mockup.png" alt="Domaines d'intervention BIIS Consulting">
+            <p class="muted">Les domaines d'intervention couverts incluent le marketing, la finance, la gestion de projet et la gestion des ressources humaines.</p>
+          </article>
+        </div>
+        <div class="content-grid" style="margin-top: .8rem;">
+          <article class="content-card" data-reveal>
+            <h3>Champs d'intervention</h3>
+            <ul>
+              <li>Enquêtes et analyses statistiques.</li>
+              <li>Informatique décisionnelle et reporting.</li>
+              <li>Sociométrie et sondages d'opinion.</li>
+              <li>Étude de projets et évaluation d'impact.</li>
+              <li>Enquêtes et analyses.</li>
+              <li>Études de marché.</li>
+              <li>Prévision de la demande.</li>
+              <li>Enquête de satisfaction.</li>
+              <li>Gestion de risques financiers.</li>
+              <li>Calculs actuariels et assurantiels.</li>
+            </ul>
+          </article>
+          <article class="content-card" data-reveal>
+            <h3>Domaines d'intervention</h3>
+            <p class="muted">Plusieurs domaines sont couverts par l'expertise du cabinet.</p>
+            <ul>
+              <li>Marketing.</li>
+              <li>Finance.</li>
+              <li>Gestion de projet.</li>
+              <li>GRH.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band light-section" aria-labelledby="fondation-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Fondation INSSEDS</p>
+            <h2 id="fondation-title">Soutenir les étudiants, l'innovation et la recherche</h2>
+          </div>
+          <p class="muted">La Fondation INSSEDS est une fondation universitaire à but non lucratif, inscrite dans les missions du service public de l'enseignement supérieur.</p>
+        </div>
+        <div class="institution-stack">
+          <article class="content-card" data-reveal>
+            <div class="content-grid">
+              <div>
+                <h3>Une démarche universitaire</h3>
+                <p class="muted">« Une Fondation universitaire est un organisme à but non lucratif ayant pour objet de réaliser des œuvres ou activités d'intérêt général. Elles doivent s'inscrire dans les missions du service public de l'enseignement supérieur. Toute institution d'enseignement supérieur moderne et sérieuse en dispose. L'INSSEDS est la première institution privée d'enseignement supérieur à s'inscrire dans cette démarche. »</p>
+                <p><strong>D.- AKPOSSO Didier</strong></p>
+              </div>
+              <div class="profile-card">
+                <img src="assets/insseds/people/akposso-didier-martial-scientifique.jpg" alt="AKPOSSO Didier Martial">
+                <div class="profile-card-body">
+                  <h3>AKPOSSO Didier Martial</h3>
+                  <span class="profile-rule" aria-hidden="true"></span>
+                  <p class="muted">Expert en Gouvernance Universitaire et en Management des institutions d'enseignement supérieur et de recherche. Son champ de recherche actuel est lié à l'analyse statistique, au traitement informatique des données et à la modélisation statistique à travers les techniques économétriques et de machine learning. Il est le Directeur Académique de l'INSSEDS et est membre du conseil scientifique de l'institut et Directeur du cabinet BIIS.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="content-card" data-reveal>
+            <h3>Les trois commissions</h3>
+            <ol>
+              <li><strong>Commission du friendraising et du fundraising.</strong> Elle mène le lobbying et le mécénat auprès de personnes physiques et morales, d'institutions nationales et internationales, ainsi que des collectivités locales et territoriales, afin de susciter leur sympathie vis-à-vis de l'INSSEDS. Elle organise aussi la politique et les campagnes de collecte de fonds.</li>
+              <li><strong>Commission d'octroi d'aides et de bourses d'étude.</strong> Elle met en place la politique et les critères d'octroi d'aide financière, de bourses d'étude et de prises en charge scolaire aux étudiants les plus méritants nécessitant une assistance pour mener à terme leur formation à l'INSSEDS.</li>
+              <li><strong>Commission chargée des enquêtes statistiques et des études de développement.</strong> Elle réalise différentes enquêtes et études d'intérêt général sur l'économie, la sociologie, la pauvreté, l'éducation, le genre, la gestion et l'évaluation de projets, ainsi que leurs impacts sociaux, économiques et environnementaux. Ces enquêtes et études sont financées par la Fondation INSSEDS et leurs résultats sont publiés sur le site web, dans le journal de l'INSSEDS et dans les supports dédiés.</li>
+            </ol>
+          </article>
+
+          <article class="content-card" data-reveal>
+            <h3>Les missions de la Fondation INSSEDS</h3>
+            <ul>
+              <li>Soutenir et promouvoir l'innovation et la recherche.</li>
+              <li>Soutenir le développement de partenariats ou de coopérations en Côte d'Ivoire et à l'international.</li>
+              <li>Contribuer à la formation des étudiants, améliorer leur qualité de vie et leur accueil.</li>
+              <li>Valoriser les diplômes issus de l'INSSEDS, créer et développer le réseau des amis et anciens de l'INSSEDS.</li>
+              <li>Favoriser la diffusion des savoirs.</li>
+              <li>Contribuer à la valorisation du patrimoine scientifique, culturel et immobilier de l'INSSEDS.</li>
+            </ul>
+          </article>
+
+          <section aria-labelledby="fondation-honneur-title" data-reveal>
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Fondation</p>
+                <h3 id="fondation-honneur-title">Membres d'honneur de l'INSSEDS</h3>
+              </div>
+              <p class="muted">Ces membres d'honneur sont également associés aux missions de rayonnement et de soutien de la Fondation INSSEDS.</p>
+            </div>
+            <div class="people-grid" id="foundationHonorGrid"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band light-section" aria-labelledby="alumni-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Diplômés INSSEDS</p>
+            <h2 id="alumni-title">Ils nous ont fait confiance</h2>
+          </div>
+          <p class="muted">Témoignages et parcours de diplômés, autour de la data analyse, de l'actuariat, de la statistique et des institutions nationales ou internationales.</p>
+        </div>
+        <div class="testimonial-grid" id="testimonialGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="band contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Nous contacter</p>
+            <h2 id="contact-title">Parlons de votre parcours</h2>
+          </div>
+          <p class="muted">Abidjan, Deux-Plateaux Angré Cité Manguier. Les numéros et l'adresse e-mail permettent de joindre directement l'administration.</p>
+        </div>
+        <div class="contact-grid">
+          <aside class="contact-card" data-reveal>
+            <div class="contact-line">
+              <small>Adresse</small>
+              <strong>Abidjan, Deux-Plateaux Angré Cité Manguier</strong>
+              <span class="muted">08 BP 113 Abidjan 08</span>
+            </div>
+            <div class="contact-line">
+              <small>Téléphone</small>
+              <strong>+225 07-77-24-19-96</strong>
+              <strong>+225 01-41-08-08-50</strong>
+              <span class="muted">Autre contact : +225 27-22-21-14-13</span>
+            </div>
+            <div class="contact-line">
+              <small>E-mail</small>
+              <strong>insseds@gmail.com</strong>
+              <span class="muted">Direction: admartial@insseds-edu.com</span>
+            </div>
+          </aside>
+          <form class="contact-form" data-reveal id="contactForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Nom</label>
+                <input id="name" name="name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject">Sujet</label>
+              <input id="subject" name="subject" value="Demande d'information INSSEDS">
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required>Bonjour, je souhaite recevoir des informations sur les formations INSSEDS.</textarea>
+            </div>
+            <button class="button primary" type="submit">Envoyer par e-mail</button>
+            <p class="muted" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img class="footer-logo" src="logo%20INSSEDS.jpg" alt="Logo officiel INSSEDS">
+          <p>INSSEDS Data University, institut supérieur de statistique, d'économétrie et de data science.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Formations</h3>
+          <ul>
+            <li>DUT STID</li>
+            <li>Licence pro statistique - économétrie</li>
+            <li>Ingénieur statisticien / Data Analyst</li>
+            <li>Master pro data science</li>
+            <li>Master spécialisé Big Data</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Spécialités</h3>
+          <ul>
+            <li>Marketing quantitatif</li>
+            <li>Actuariat & modélisation</li>
+            <li>Gestion quantitative des risques bancaires</li>
+            <li>Biostatistique & épidémiologie</li>
+            <li>Évaluation d'impact</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Logiciels</h3>
+          <ul>
+            <li>Python</li>
+            <li>R</li>
+            <li>Power BI</li>
+            <li>Spark</li>
+            <li>Microsoft, Anaconda</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© INSSEDS Data University.</span>
+        <a href="#accueil">Retour en haut</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="icon-button back-top" href="#accueil" aria-label="Retour en haut" data-back-top>↑</a>
+
+  <script>
+    const programs = [
+      {
+        id: "dut",
+        title: "DUT STID",
+        subtitle: "Diplôme Universitaire de Technologie en Statistique et Traitement Informatique des Données",
+        level: "BAC+2",
+        entry: "BAC",
+        duration: "2 ans",
+        diploma: "BAC + 2",
+        price: "700.000 F CFA / an",
+        pdf: "DUT-STID%20INSSEDS.pdf",
+        summary: "Collecter, gérer, analyser et interpréter les données statistiques pour produire des décisions informées.",
+        blocks: [
+          {
+            label: "Enseignement général",
+            items: [
+              "Techniques d'expression française",
+              "Anglais technique et commercial",
+              "Économie générale et économie d'entreprise",
+              "Droit du travail, commercial et civil",
+              "Mathématique générale",
+              "Logiciels MS Word, Excel et PowerPoint"
+            ]
+          },
+          {
+            label: "Statistique et économétrie",
+            items: [
+              "Statistique descriptive unidimensionnelle, bidimensionnelle et multidimensionnelle",
+              "Statistique inférentielle : estimation et tests",
+              "Séries temporelles et prévision",
+              "Introduction à l'économétrie",
+              "Enquête et sondage"
+            ]
+          },
+          {
+            label: "Informatique décisionnelle",
+            items: [
+              "R et Python",
+              "Algorithmique",
+              "Langages C, C++, Java, PHP et Visual Basic/Delphi",
+              "Merise et bases de données SQL",
+              "Power BI ou QlikView",
+              "Gestion de projet informatique-statistique"
+            ]
+          }
+        ]
+      },
+      {
+        id: "licence",
+        title: "Licence professionnelle",
+        subtitle: "Statistique - Économétrie - Technologies BI",
+        level: "BAC+3",
+        entry: "BAC + 2",
+        duration: "1 an (12 mois)",
+        diploma: "BAC + 3",
+        price: "800.000 F CFA",
+        pdf: "LICENCE%20PRO%20INSSEDS.pdf",
+        summary: "Approfondir l'analyse statistique appliquée, l'économétrie, la BI et les premiers usages du machine learning.",
+        blocks: [
+          {
+            label: "Semestre 1",
+            items: [
+              "Logiciels statistiques : R, RStudio, Python",
+              "Importation, nettoyage et préparation de données",
+              "Analyse univariée et bivariée",
+              "Estimation statistique et tests statistiques",
+              "Analyse multidimensionnelle: ACP, AFC, ACM",
+              "Classification: CAH, K-means",
+              "Analyse descriptive des séries temporelles et lissage exponentiel"
+            ]
+          },
+          {
+            label: "Semestre 2",
+            items: [
+              "Techniques de sondage et méthodes d'enquêtes",
+              "Bases de données SQL",
+              "Power BI, QlikView ou Tableau",
+              "Visual Basic",
+              "Économétrie du modèle linéaire",
+              "Régression linéaire, ANOVA-1 et régression logistique",
+              "Machine learning supervisé et non supervisé",
+              "Introduction au deep learning, scoring, text mining et Excel VBA"
+            ]
+          },
+          {
+            label: "Semestre 3",
+            items: ["Spécialisation au choix : 500.000 F CFA"]
+          }
+        ]
+      },
+      {
+        id: "ingenieur",
+        title: "Ingénieur statisticien",
+        subtitle: "Diplôme Data Analyst",
+        level: "BAC+4",
+        entry: "BAC + 3 ou Adjoint Statistique de l'ENSEA",
+        duration: "1 an (12 mois)",
+        diploma: "BAC + 4",
+        price: "1.000.000 F CFA",
+        pdf: "INGENIEUR%20STA%20INSSEDS.pdf",
+        summary: "Formation d'ingénierie statistique axée sur les méthodes avancées, la BI, le machine learning et le déploiement.",
+        blocks: [
+          {
+            label: "Semestre 1",
+            items: [
+              "R, RStudio et Python",
+              "Importation, nettoyage et préparation de données",
+              "Analyse univariée et bivariée",
+              "Estimation et tests statistiques",
+              "ACP, AFC, ACM, CAH et K-means",
+              "Séries temporelles, Holt-Winters et ARIMA"
+            ]
+          },
+          {
+            label: "Semestre 2",
+            items: [
+              "Enquête, sondage et méthodes d'enquêtes",
+              "Base de données SQL, Power BI, QlikView, Tableau et Visual Basic",
+              "Régression linéaire simple et multiple, ANOVA et ANCOVA",
+              "Ridge, Lasso, Elastic Net, ACP et PLS",
+              "Régression logistique binomiale et multinomiale",
+              "K plus proches voisins, classifieur bayésien, arbres, SVM",
+              "Deep learning: perceptron simple et multicouche",
+              "Scoring, text mining, introduction au big data et déploiement sous Excel VBA"
+            ]
+          },
+          {
+            label: "Semestre 3",
+            items: ["Spécialisation au choix : 500.000 F CFA"]
+          }
+        ]
+      },
+      {
+        id: "master-pro",
+        title: "Master professionnel",
+        subtitle: "Statistique - Économétrie - Data Science",
+        level: "BAC+5",
+        entry: "BAC + 4",
+        duration: "1 an (12 mois)",
+        diploma: "BAC + 5",
+        price: "1.200.000 F CFA",
+        pdf: "MASTER%20PRO%20INSSEDS.pdf",
+        summary: "Parcours avancé de data science, économétrie, machine learning, big data, BI et visualisation.",
+        blocks: [
+          {
+            label: "Semestre 1",
+            items: [
+              "Logiciels data science : R, RStudio, Python",
+              "Statistique exploratoire, nettoyage et préparation de données",
+              "Statistique inférentielle : estimation et tests",
+              "Analyse multidimensionnelle: ACP, AFC, ACM, CAH et K-means",
+              "Séries temporelles et Holt-Winters",
+              "Enquête, sondage et plans d'expérience",
+              "Bases de données SQL et NoSQL",
+              "Économétrie des modèles linéaires et non linéaires"
+            ]
+          },
+          {
+            label: "Semestre 2",
+            items: [
+              "Économétrie des variables qualitatives, comptage, données censurées et durée",
+              "ARIMA, SARIMA, ARCH, GARCH et extensions",
+              "Économétrie des panels et économétrie spatiale",
+              "Machine learning non supervisé : ACP, AFC, ACM, AFD, CAH, K-means, DBSCAN, SOM",
+              "Machine learning supervisé : régression, discrimination, bagging, boosting, random forest",
+              "Deep learning et introduction à l'intelligence artificielle",
+              "Scoring, text mining, règles d'association et recommandation",
+              "Big data avec R et Python, Hadoop, Spark",
+              "Power BI, QlikView, Visual Basic et D3.js"
+            ]
+          },
+          {
+            label: "Semestre 3",
+            items: ["Spécialisation au choix : 500.000 F CFA"]
+          }
+        ]
+      },
+      {
+        id: "master-specialise",
+        title: "Master spécialisé",
+        subtitle: "Data Science - Big Data Analytics - Intelligence Artificielle",
+        level: "BAC+6",
+        entry: "BAC + 5",
+        duration: "1 an (12 mois)",
+        diploma: "BAC + 6",
+        price: "1.500.000 F CFA",
+        pdf: "MASTER%20SPECIALISE%20INSSEDS.pdf",
+        summary: "Spécialisation avancée en big data, architecture data, IA, apprentissage statistique et déploiement analytique.",
+        blocks: [
+          {
+            label: "Semestre 1",
+            items: [
+              "R, RStudio et Python",
+              "Statistique exploratoire, préparation et analyse de données",
+              "Statistique inférentielle",
+              "Analyse multidimensionnelle et classification",
+              "Séries temporelles et Holt-Winters",
+              "Enquête, sondage et plans d'expérience",
+              "Bases SQL et NoSQL",
+              "Économétrie linéaire, non linéaire, ANOVA, MANOVA, ANCOVA et MANCOVA"
+            ]
+          },
+          {
+            label: "Semestre 2",
+            items: [
+              "Économétrie qualitative, POISSON, TOBIT et modèles de durée",
+              "ARIMA, SARIMA, ARCH-GARCH et apprentissage statistique sur séries temporelles",
+              "Économétrie des panels et statistique spatiale",
+              "Clustering, réduction de dimension et méthodes d'ensemble",
+              "Deep learning et intelligence artificielle",
+              "Scoring, text mining, analyse de sentiments, réseaux sociaux et recommandation",
+              "Big data avec R et Python, Hadoop et Spark",
+              "Power BI, QlikView, Tableau et D3.js",
+              "Cluster Linux, datawarehouse, datalake et web scraping",
+              "Panorama IA et reinforcement learning"
+            ]
+          }
+        ]
+      }
+    ];
+
+    const specialties = [
+      "Statistique et marketing quantitatif",
+      "Gestion quantitative des risques bancaires",
+      "Modélisation du risque de crédit : Bâle 2 & 3 et IFRS 9",
+      "Modélisation des risques assurantiels",
+      "Trading et prédiction des cours boursiers",
+      "Géographie et statistique spatiale",
+      "Statistiques agricoles et agronomie",
+      "Biostatistique et épidémiologie quantitative",
+      "Évaluation d'impact des politiques publiques",
+      "Human Resources Analytics",
+      "Analyse et détection de fraude en banque"
+    ];
+
+    const certificates = [
+      "Statistique et traitement informatique des données",
+      "Enquête et sondage",
+      "Modélisation économétrique",
+      "Machine learning",
+      "Deep learning et intelligence artificielle",
+      "Data Analyst",
+      "Modélisation du risque de crédit bancaire",
+      "Évaluation d'impact des politiques publiques",
+      "Statistique et marketing quantitatif",
+      "Actuariat et modélisation des risques",
+      "Statistique agricole et agronomique",
+      "Analyse et détection de la fraude",
+      "Statistique spatiale",
+      "Human Resources Analytics",
+      "Technique de collecte de données mobile",
+      "Modélisation économique",
+      "Data Scientist",
+      "Big Data Analytics",
+      "Data Architect",
+      "Finance quantitative"
+    ];
+
+    const governanceHonorPeople = [
+      {
+        name: "RAKOTOMALALA Ricco",
+        role: "Membre d'honneur",
+        image: "assets/insseds/people/rakotomalala-ricco-gouvernance.jpg",
+        detail: "Maître de Conférences à l'Université Lyon 2 - France."
+      },
+      {
+        name: "François HUSSON",
+        role: "Membre d'honneur",
+        image: "assets/insseds/people/francois-husson-gouvernance.jpg",
+        detail: "Professeur en statistique, laboratoire de mathématiques appliquées, Agrocampus Ouest."
+      },
+      {
+        name: "Bruno FALISSARD",
+        role: "Membre d'honneur",
+        image: "assets/insseds/people/bruno-falissard-gouvernance.jpg",
+        detail: "Professeur de biostatistique à l'Université Paris Sud."
+      },
+      {
+        name: "Avner BAR-HEN",
+        role: "Membre d'honneur",
+        image: "assets/insseds/people/avner-bar-hen-gouvernance.jpg",
+        detail: "Professeur à l'Université Paris Descartes, UFR de Mathématiques et Informatique."
+      }
+    ];
+
+    const scientificPeople = [
+      {
+        name: "AKPOSSO Didier Martial",
+        role: "Directeur académique, membre du Conseil scientifique",
+        image: "assets/insseds/people/akposso-didier-martial-scientifique.jpg",
+        detail: "Expert en gouvernance universitaire et en management des institutions d'enseignement supérieur et de recherche. Son champ de recherche est lié à l'analyse statistique, au traitement informatique des données et à la modélisation statistique à travers les techniques économétriques et de machine learning. Il est Directeur académique de l'INSSEDS, membre du Conseil scientifique de l'institut et Directeur du cabinet BIIS."
+      },
+      {
+        name: "ANGUI KOBENAN JONAS",
+        role: "Membre du Conseil scientifique",
+        image: "assets/insseds/people/angui-kobenan-jonas-scientifique.jpg",
+        detail: "Titulaire d'un Master en statistique - économétrie - data science et d'une Maîtrise en science de gestion, il est enseignant à l'INSSEDS et consultant-formateur au cabinet BIIS."
+      },
+      {
+        name: "KOUAKOU ALPHA DENOCE KONAN",
+        role: "Membre du Conseil scientifique",
+        image: "assets/insseds/people/kouakou-alpha-denoce-konan-scientifique.jpg",
+        detail: "Titulaire d'un Master en statistique - économétrie - data science, Cycle ISE de l'ENSEA, il est enseignant à l'INSSEDS, consultant-formateur au cabinet BIIS Consulting et Data Analyst à BRASSIVOIRE."
+      },
+      {
+        name: "KOLOGO MOUSSA",
+        role: "Membre du Conseil scientifique",
+        image: "assets/insseds/people/kologo-moussa-scientifique.jpg",
+        detail: "Titulaire d'un Master en statistique - économétrie - data science et fonctionnaire à la BCEAO de Dakar, il est enseignant à l'INSSEDS et consultant-formateur au cabinet BIIS Consulting."
+      },
+      {
+        name: "KONAN KOFFI MICHAEL",
+        role: "Membre du Conseil scientifique",
+        image: "assets/insseds/people/konan-koffi-michael-scientifique.jpg",
+        detail: "Titulaire d'un Master en statistique - économétrie - data science, Cycle ISE de l'ENSEA, il est enseignant à l'INSSEDS, consultant-formateur au cabinet BIIS Consulting et Data Analyst à BRASSIVOIRE."
+      }
+    ];
+
+    const honorPeople = [
+      {
+        name: "RAKOTOMALALA Ricco",
+        role: "Maître de Conférences à l'Université Lyon 2 - France",
+        image: "assets/insseds/people/rakotomalala-ricco-honneur.jpg",
+        detail: "Domaines de recherche : informatique et apprentissage, statistiques et machine learning, informatique et recherche d'information, sciences du vivant, médecine humaine et pathologie.",
+        bullets: [
+          "Écriture de documents et développement de logiciels à vocation pédagogique consacrés à l'informatique, à la data science, au machine learning, aux statistiques et à l'économétrie.",
+          "Production d'une dizaine d'ouvrages, d'une centaine de supports de cours, de plusieurs centaines de tutoriels en français et en anglais, ainsi que développement et support des logiciels de Data Science Tanagra et Sipina.",
+          "Ces documents et logiciels sont accessibles gratuitement sur internet et ont enregistré environ 700 visites par jour en moyenne sur les cinq dernières années mentionnées."
+        ]
+      },
+      {
+        name: "Bruno FALISSARD",
+        role: "Professeur de biostatistique à l'Université Paris Sud",
+        image: "assets/insseds/people/bruno-falissard-honneur.jpg",
+        detail: "Ancien élève de l'École Polytechnique, ex-chef de clinique en pédopsychiatrie, praticien hospitalier et directeur de l'unité INSERM U669 consacrée à la santé mentale de l'adolescent.",
+        bullets: ["Auteur de nombreux ouvrages et de ressources en ligne."]
+      },
+      {
+        name: "François HUSSON",
+        role: "Professeur en statistique",
+        image: "assets/insseds/people/francois-husson-honneur.jpg",
+        detail: "Professeur en statistique au laboratoire de mathématiques appliquées, Agrocampus Ouest."
+      },
+      {
+        name: "SORO TORNA OMAR",
+        role: "Professeur, Behavioral Science Department",
+        image: "assets/insseds/people/soro-torna-omar-honneur.jpg",
+        detail: "PhD degree in Economics from the University of Southern California (Econometrics) et Master in Computer Science from University of Massachusetts - Boston (Data Mining, Machine Learning, Artificial Intelligence). Professeur au Behavioral Science Department, Bunker Hill Community College, Boston, Massachusetts, United States of America."
+      },
+      {
+        name: "Avner BAR-HEN",
+        role: "Professeur à l'Université Paris Descartes",
+        image: "assets/insseds/people/avner-bar-hen-honneur.jpg",
+        detail: "Professeur à l'Université Paris Descartes, UFR de Mathématiques et Informatique. Ses sujets de prédilection portent sur les statistiques spatiales en écologie et l'analyse de données génomiques.",
+        bullets: [
+          "Membre de la commission Évaluation, stratégie et prospective du Haut Conseil de la santé publique.",
+          "Membre de la section 3 de la CNECA, Commission Nationale des Enseignants-Chercheurs relevant du ministre chargé de l'Agriculture."
+        ]
+      }
+    ];
+
+    const foundationHonorPeople = governanceHonorPeople;
+
+    const testimonials = [
+      { name: "Camara Binjamin", role: "Ingénieur statisticien à la BAD", quote: "Après le master INSSEDS, il est actuellement ingénieur à la BAD." },
+      { name: "Edja", role: "Data Analyst à la BICICI", quote: "Après le Master INSSEDS Data Analyst, il travaille aujourd'hui à la BICICI." },
+      { name: "Michael", role: "Ingénieur Data Scientist CIE", quote: "Après le master INSSEDS, il est Data Scientist à la CIE." },
+      { name: "Mammah Rose", role: "Data Analyst MTN", quote: "Après le master, elle est aujourd'hui Data Analyst à MTN." },
+      { name: "Moussa Kologo", role: "Data Analyst BCEAO Dakar", quote: "Après le master INSSEDS, il est actuellement Data Analyst à la BCEAO." },
+      { name: "Yobouet Armel", role: "Actuaire chez Groupe FINACTU", quote: "Après le master INSSEDS, il est actuellement actuaire à FINACTU." },
+      { name: "Valérie N'dri", role: "Chef de service données statistiques et sondages à UVCI", quote: "Après le master INSSEDS, elle dirige un service données et sondages." },
+      { name: "Alpha", role: "Data Analyst chez Pro Terrain Info", quote: "Après le master INSSEDS, il est actuellement Data Analyst." }
+    ];
+
+    const programGrid = document.querySelector("#programGrid");
+    const searchInput = document.querySelector("#programSearch");
+    const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+    let currentFilter = "all";
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function programSearchText(program) {
+      return [
+        program.title,
+        program.subtitle,
+        program.level,
+        program.entry,
+        program.duration,
+        program.diploma,
+        program.price,
+        program.summary,
+        ...program.blocks.flatMap((block) => [block.label, ...block.items])
+      ].join(" ").toLowerCase();
+    }
+
+    function renderPrograms() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = programs.filter((program) => {
+        const levelMatches = currentFilter === "all" || program.level === currentFilter;
+        const textMatches = !query || programSearchText(program).includes(query);
+        return levelMatches && textMatches;
+      });
+
+      if (!filtered.length) {
+        programGrid.innerHTML = '<div class="no-results">Aucune formation ne correspond à cette recherche.</div>';
+        return;
+      }
+
+      programGrid.innerHTML = filtered.map((program) => `
+        <article class="program-card" data-level="${escapeHtml(program.level)}">
+          <div class="program-top">
+            <span class="program-level">${escapeHtml(program.level)}</span>
+            <span class="price">${escapeHtml(program.price)}</span>
+          </div>
+          <div>
+            <h3>${escapeHtml(program.title)}</h3>
+            <p>${escapeHtml(program.subtitle)}</p>
+          </div>
+          <p>${escapeHtml(program.summary)}</p>
+          <div class="program-meta">
+            <span><b>Niveau d'entrée :</b> ${escapeHtml(program.entry)}</span>
+            <span><b>Durée :</b> ${escapeHtml(program.duration)}</span>
+            <span><b>Diplôme obtenu :</b> ${escapeHtml(program.diploma)}</span>
+          </div>
+          <details>
+            <summary>Voir le syllabus</summary>
+            <div class="syllabus">
+              ${program.blocks.map((block) => `
+                <div class="syllabus-block">
+                  <strong>${escapeHtml(block.label)}</strong>
+                  <ul>${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+                </div>
+              `).join("")}
+            </div>
+          </details>
+          <a class="card-link" href="${escapeHtml(program.pdf)}">Ouvrir la fiche PDF</a>
+        </article>
+      `).join("");
+    }
+
+    function renderSimpleLists() {
+      document.querySelector("#specialtyGrid").innerHTML = specialties.map((name) => `
+        <article class="specialty">
+          <small>Spécialisation</small>
+          <strong>${escapeHtml(name)}</strong>
+          <span class="muted">500.000 F CFA</span>
+        </article>
+      `).join("");
+
+      document.querySelector("#certificateGrid").innerHTML = certificates.map((name, index) => `
+        <article class="certificate">
+          <span>${String(index + 1).padStart(2, "0")}</span>
+          <strong>${escapeHtml(name)}</strong>
+        </article>
+      `).join("");
+
+      renderPeopleGrid("#foundationHonorGrid", foundationHonorPeople);
+
+      document.querySelector("#testimonialGrid").innerHTML = testimonials.map((item) => `
+        <article class="testimonial">
+          <p class="quote">"${escapeHtml(item.quote)}"</p>
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            <small>${escapeHtml(item.role)}</small>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderPeopleGrid(selector, list) {
+      const target = document.querySelector(selector);
+      if (!target) return;
+      target.innerHTML = list.map((person) => `
+        <article class="person">
+          <img src="${escapeHtml(person.image)}" alt="${escapeHtml(person.name)}">
+          <div class="person-body">
+            <small>${escapeHtml(person.role)}</small>
+            <h3>${escapeHtml(person.name)}</h3>
+            <p class="muted">${escapeHtml(person.detail)}</p>
+            ${person.bullets ? `<ul>${person.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setDate() {
+      const date = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      }).format(new Date());
+      document.querySelector("#today").textContent = `${date} - Abidjan`;
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        renderPrograms();
+      });
+    });
+
+    searchInput.addEventListener("input", renderPrograms);
+
+    const menuToggle = document.querySelector("[data-menu-toggle]");
+    const mobilePanel = document.querySelector("[data-mobile-panel]");
+    menuToggle.addEventListener("click", () => {
+      const open = !mobilePanel.classList.contains("open");
+      mobilePanel.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    });
+
+    mobilePanel.addEventListener("click", (event) => {
+      if (event.target.matches("a")) {
+        mobilePanel.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const backTop = document.querySelector("[data-back-top]");
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("visible", window.scrollY > 700);
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .13 });
+
+    document.querySelectorAll("[data-reveal]").forEach((item) => revealObserver.observe(item));
+
+    document.querySelector("#contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent(data.get("subject") || "Demande d'information INSSEDS");
+      const body = encodeURIComponent(
+        `Nom: ${data.get("name")}\nE-mail: ${data.get("email")}\n\n${data.get("message")}`
+      );
+      document.querySelector("#formStatus").textContent = "Votre client e-mail va s'ouvrir avec le message préparé.";
+      window.location.href = `mailto:insseds@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    renderPrograms();
+    renderSimpleLists();
+    setDate();
+  </script>
+</body>
+</html>
